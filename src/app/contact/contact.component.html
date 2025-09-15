@@ -1,0 +1,77 @@
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <img src="assets/logo.png" alt="Logo">
+  </a>
+
+  <i class="bx bx-menu" id="menu-icon"></i>
+
+  <ul class="navbar">
+    <li><a href="home"  class="home-btn">Home</a></li>
+    <li><a href="about"  class="about-btn">About</a></li>
+    <li><a href="menu"  class="menu-btn">Menu</a></li>
+    <li><a href="contact"  class="contact-btn">Contact</a></li>
+  </ul>
+
+<div class="header-icon">
+
+  <i class="fas fa-search fa-sm" id="search-icon" style="color: white;"></i>
+  
+  <!-- yaha id hata ke class de -->
+  <div class="search-box">
+    <input type="text" placeholder="Search..." />
+  </div>
+   <a href="login" class="login-btn"><h6>Login</h6></a>
+  </div>
+</header>
+
+<div class="contact-page">
+  <div class="overlay">
+    <h1 class="text-center my-5">Feel free to Connect With us....☕🥰</h1>
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact-form" novalidate>
+          
+        <!-- Name Field -->
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" type="text" class="form-control" formControlName="name">
+          <div class="invalid-feedback" *ngIf="f['name'].touched && f['name'].invalid">
+            Please enter your name.
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email">
+          <div class="invalid-feedback" *ngIf="f['email'].touched && f['email'].invalid">
+            Please enter a valid email.
+          </div>
+        </div>
+
+        <!-- Message Field -->
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" class="form-control" formControlName="message"></textarea>
+          <div class="invalid-feedback" *ngIf="f['message'].touched && f['message'].invalid">
+            Please enter a message (min 5 characters).
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="submitting">
+          {{ submitting ? 'Sending...' : 'Send Message' }}
+        </button>
+
+        <!-- Success/Error Messages -->
+        <div *ngIf="successMessage" class="alert alert-success mt-3">
+          {{ successMessage }}
+        </div>
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+          {{ errorMessage }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

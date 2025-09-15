@@ -1,0 +1,130 @@
+<!-- HEADER -->
+<header>
+  <a href="/" class="logo">
+    <img src="assets/logo.png" alt="Logo">
+  </a>
+
+  <i class="bx bx-menu" id="menu-icon"></i>
+ 
+
+  <ul class="navbar">
+    <li><a href="/home" class="home-btn">Home</a></li>
+    <li><a href="/about" class="about-btn">About</a></li>
+    <li><a href="/menu" class="menu-btn">Menu</a></li>
+    <li><a href="/contact" class="contact-btn">Contact</a></li>
+  </ul>
+
+  <div class="header-icon">
+    <a href="/cart">
+      <img src="assets/cart.svg" alt="Cart" style="cursor: pointer;">
+    </a>
+    <i class="fas fa-search fa-sm" id="search-icon" style="color: white;"></i>
+    
+    <div class="search-box">
+      <input type="text" placeholder="Search..." />
+    </div>
+
+    <a href="/login" class="login-btn"><h6>Login</h6></a>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="home" id="home">
+  <div class="home-text">
+    <h1>Start your day<br />with coffee</h1>
+    <p>
+      Ah, coffee—the faithful companion through sleepy mornings and bustling
+      afternoons. Its aroma, a tantalizing symphony of roasted beans, dances
+      through the air, promising a jolt of energy and warmth.
+    </p>
+    <a href="#" class="btn">Explore Now</a>
+  </div>
+  <div class="home-img">
+    <img src="assets/main.png" alt="Main" />
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="assets/about.jpg" alt="About" />
+  </div>
+  <div class="about-text">
+    <h2>Our History</h2>
+    <p>
+     Coffee is made from roasted coffee beans, which are the seeds of berries from Coffea plants. 
+
+     The most commonly used species are Coffea arabica and Coffea robusta. 
+
+     The café's ambiance is incomplete without the gentle clinks of coffee cups and the murmur of conversations.
+
+     Coffee has a rich cultural significance worldwide. Cafés often serve as social hubs where people gather to socialize, work, or relax. 
+     
+     Coffee, with its various brewing methods, offers a delightful array of tastes and textures.
+     Coffee production faces challenges related to sustainability, including environmental concerns and fair trade practices to ensure equitable treatment of farmers.
+     In the heart of the city, the café serves as a sanctuary, where stories are exchanged over a shared love for coffee.
+     A cozy nook, a good book, and a freshly brewed cappuccino—a perfect recipe for relaxation.
+    </p>
+    <a href="#" class="btn">Learn More</a>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <h2 class="heading">Our Popular Products</h2>
+
+  <div class="products-container">
+    <div class="box" *ngFor="let product of products">
+   <img [src]="product.image" [alt]="product.name" width="200" height="200" />
+
+      <h3>{{ product.name }}</h3>
+      <div class="content">
+        <span>${{ product.price }}</span>
+        <button (click)="addToCart(product)">Add to cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CUSTOMERS -->
+<!-- CUSTOMERS -->
+<section class="customers" id="customers">
+  <div class="heading"><h2>Our Customers</h2></div>
+  <div class="customers-container">
+    <div class="box" *ngFor="let customer of customers">
+      <div class="stars">
+        <i class="fas fa-star" *ngFor="let s of [1,2,3,4,5]"></i>
+      </div>
+      <p>{{ customer.review }}</p>
+      <h2>{{ customer.name }}</h2>
+      <img [src]="'assets/' + customer.image" [alt]="customer.name" />
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<section class="footer">
+  <div class="footer-box">
+    <h2>Coffee Shop</h2>
+    <p>
+      Coffee's history dates back centuries, believed to have been discovered
+      in Ethiopia. It gained popularity in the Arab world before spreading to
+      Europe and eventually becoming a global phenomenon.
+    </p>
+    <div class="social">
+      <a href="#"><img src="assets/google.svg" alt="google" /></a>
+      <a href="#"><img src="assets/facebook.svg" alt="facebook" /></a>
+      <a href="#"><img src="assets/twitter.svg" alt="twitter" /></a>
+      <a href="#"><img src="assets/instagram.svg" alt="instagram" /></a>
+    </div>
+  </div>
+</section>
+
+<!-- COPYRIGHT -->
+<div class="copyright">
+  <p>&#169; Coffee Shop All Right Reserved</p>
+</div>
+

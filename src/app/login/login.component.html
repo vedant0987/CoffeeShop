@@ -1,0 +1,75 @@
+<div class="container mt-5">
+  <input type="checkbox" id="flip">
+  <div class="cover">
+    <div class="front">
+      <img src="assets/po.jpg" alt="Front Image">
+      <div class="text">
+        <span class="text-1">A sip of coffee is a sip of <br>sanity in a chaotic world.</span><br>
+        <span class="text-2">Let's get connected</span>
+      </div>
+    </div>
+    <div class="back">
+      <img src="assets/po.jpg" alt="Back Image">
+      <div class="text">
+        <span class="text-1">Complete miles of journey <br> with one step</span>
+        <span class="text-2">Let's get started</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="forms">
+    <div class="form-content">
+      <!-- ✅ Login Form -->
+      <div class="login-form">
+        <div class="title">Login</div>
+        <form (ngSubmit)="onLoginSubmit()">
+          <div class="input-boxes">
+            <div class="input-box">
+  <i class="fa-solid fa-envelope"></i>
+  <input type="text" placeholder="Enter your email" [(ngModel)]="loginEmail" name="loginEmail" required>
+</div>
+
+<div class="input-box">
+  <i class="fa-solid fa-lock"></i>
+  <input type="password" placeholder="Enter your password" [(ngModel)]="loginPassword" name="loginPassword" required>
+</div>
+
+            <div class="text"><a href="#">Forgot password?</a></div>
+            <div class="button input-box">
+              <input type="submit" value="Submit">
+            </div>
+            <div class="text sign-up-text">Don't have an account? <label for="flip">Sign up now</label></div>
+          </div>
+        </form>
+      </div>
+
+      <!-- ✅ Signup Form -->
+      <div class="signup-form">
+        <div class="title">Signup</div>
+        <form (ngSubmit)="onSignupSubmit()">
+          <div class="input-boxes">
+           <div class="input-box">
+  <i class="fa-solid fa-user"></i>
+  <input type="text" placeholder="Enter your name" [(ngModel)]="signupName" name="signupName" required>
+</div>
+
+<div class="input-box">
+  <i class="fa-solid fa-envelope"></i>
+  <input type="text" placeholder="Enter your email" [(ngModel)]="signupEmail" name="signupEmail" required>
+</div>
+
+<div class="input-box">
+  <i class="fa-solid fa-lock"></i>
+  <input type="password" placeholder="Enter your password" [(ngModel)]="signupPassword" name="signupPassword" required>
+</div>
+
+            <div class="button input-box">
+              <input type="submit" value="Submit">
+            </div>
+            <div class="text sign-up-text">Already have an account? <label for="flip">Login now</label></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

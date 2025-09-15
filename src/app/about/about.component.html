@@ -1,0 +1,101 @@
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <img src="assets/logo.png" alt="Logo">
+  </a>
+
+  <i class="bx bx-menu" id="menu-icon"></i>
+
+ <ul class="navbar">
+    <li><a href="home"  class="home-btn">Home</a></li>
+    <li><a href="about"  class="about-btn">About</a></li>
+    <li><a href="menu"  class="menu-btn">Menu</a></li>
+    <li><a href="contact"  class="contact-btn">Contact</a></li>
+  </ul>
+
+ <div class="header-icon">
+  <i class="fas fa-search fa-sm" id="search-icon" style="color: white;"></i>
+  
+  <!-- yaha id hata ke class de -->
+  <div class="search-box">
+    <input type="text" placeholder="Search..." />
+  </div>
+   <a href="login" class="login-btn"><h6>Login</h6></a>
+  </div>
+</header>
+
+<!-- Jumbotron -->
+<div class="jumbotron" style="background-image: url('assets/po.jpg');">
+  <div class="overlay">
+    <div class="container text-center">
+      <h1 class="display-4" style="text-decoration: underline;">Welcome to Our Cafe</h1>
+      <p class="lead">Crafting Delicious Moments Since 2000!!!</p>
+    </div>
+  </div>
+</div>
+
+<!-- About Section -->
+<section id="about" class="about-section">
+  <div class="container-fluid">
+    <div class="row align-items-center">
+      
+      <!-- Left Side (Text) -->
+      <div class="col-md-5 offset-md-1 about-text">
+        <h2>About Our Cafe</h2>
+        <p>
+          We are passionate about serving quality coffee and creating a cozy atmosphere for our customers.
+          Our cafe is a place where friends gather, ideas are born, and great conversations happen.
+        </p>
+        <p>
+          Our commitment is not only to provide exceptional coffee but also to cultivate an inviting space
+          that feels like a home away from home.
+        </p>
+      </div>
+
+      <!-- Right Side (Image) -->
+      <div class="col-md-6 about-img text-center">
+        <img src="assets/po.jpg" class="img-fluid rounded shadow" alt="Cafe Interior">
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Team Section -->
+<section class="team-section pt-4" id="team">
+  <div class="container text-center">
+    <h2>Meet Our Team</h2>
+    <div class="row">
+      <div class="col-md-4" *ngFor="let member of teamMembers">
+        <div class="team-member">
+          <img [src]="member.img" class="img-fluid" [alt]="member.name">
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.quote }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews -->
+    <div class="row mt-5">
+      <div class="col-md-12">
+        <h2>Customer Reviews</h2>
+      </div>
+      <div class="col-md-4" *ngFor="let r of reviews">
+        <blockquote class="blockquote">
+          <p class="mb-0">"{{ r.text }}"</p>
+          <footer class="blockquote-footer">
+            {{ r.author }}
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer bg-dark text-white text-center">
+  <div class="container">
+    <p>&copy; 2024 Cafe. All Rights Reserved.</p>
+  </div>
+</footer>
